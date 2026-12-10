@@ -67,6 +67,42 @@ def test_logical_operands_must_be_booleans():
     )
 
 
+def test_loadbearing_is_read_only():
+    source = """loadbearing x = 41✨
+hallucinate(x + 1)✨"""
+    assert run(source) == "42\n"
+
+
+def test_loadbearing_cannot_be_reassigned():
+    assert fails("loadbearing x = 1✨\nx = 2✨") == (
+        "SlopLang runtime error at line 2: cannot assign to loadbearing 'x'"
+    )
+
+
+def test_assignment_to_outer_loadbearing_from_inner_block_fails():
+    source = """loadbearing x = 1✨
+{
+    x = 2✨
+}"""
+    assert fails(source) == "SlopLang runtime error at line 3: cannot assign to loadbearing 'x'"
+
+
+def test_loadbearing_can_be_shadowed_in_inner_scope():
+    source = """loadbearing x = 1✨
+{
+    loadbearing x = 2✨
+    hallucinate(x)✨
+}
+hallucinate(x)✨"""
+    assert run(source) == "2\n1\n"
+
+
+def test_loadbearing_cannot_be_redeclared_in_the_same_scope():
+    assert fails("loadbearing x = 1✨\nloadbearing x = 2✨") == (
+        "SlopLang runtime error at line 2: 'x' is already declared in this scope"
+    )
+
+
 def test_assignment_walks_up_the_scope_chain():
     source = """slop x = 1✨
 {
