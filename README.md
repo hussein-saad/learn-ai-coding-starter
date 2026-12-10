@@ -109,6 +109,7 @@ A tree-walking interpreter for [SlopLang](docs/spec.md), written in Python.
 
 ```bash
 uv run sloperator.py examples/fib.slop
+uv run sloperator.py --check examples/fib.slop  # check syntax without running
 ```
 
 ## Layout
