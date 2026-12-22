@@ -1,0 +1,20 @@
+clanker ping() {
+    ship ✅✨
+}
+
+clanker pong() {
+    ship ✅✨
+}
+
+clanker nothing() {
+}
+
+hallucinate(1 == 1)✨
+hallucinate(1 == “1”)✨
+hallucinate(✅ == 1)✨
+hallucinate(“slop” == “slop”, “slop” != “ship”)✨
+hallucinate(✅ != ❌)✨
+hallucinate(ping == ping, ping == pong, ping == hallucinate)✨
+hallucinate(ping() == pong())✨
+hallucinate(nothing() == nothing(), nothing() == ❌)✨
+hallucinate(2 > 1 == ✅)✨

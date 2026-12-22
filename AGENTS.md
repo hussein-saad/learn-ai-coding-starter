@@ -18,7 +18,7 @@ Sloperator is a Python 3.13 tree-walking interpreter for SlopLang, managed with 
 
 ## Validation
 
-Run all four from the repository root:
+Run all four from the repository root. After any code changes, run `uv run ruff format` first, then these checks:
 
 ```bash
 uv run pytest
