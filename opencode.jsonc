@@ -18,6 +18,15 @@
         "url": "https://mcp.context7.com/mcp",
         "oauth": false
       },
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "bunx",
+          "--bun",
+          "chrome-devtools-mcp@latest",
+          "--isolated"
+        ]
+      },
       "celesketch": {
         "type": "remote",
         "url": "https://www.celesketch.com/mcp",
