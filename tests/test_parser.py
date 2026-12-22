@@ -95,6 +95,7 @@ def test_function_declaration():
         ("clanker f() { ship✨ }", 1, "expected an expression, found '✨'"),
         ("slop x = 1", 1, "expected ✨ after variable declaration, but reached end of file"),
         ("slop x✨", 1, "expected '=' after variable name, an initializer is required, found '✨'"),
+        ("slop 2score = 1✨", 1, "expected a variable name after 'slop', found '2'"),
         (
             "loadbearing x✨",
             1,

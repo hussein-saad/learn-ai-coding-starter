@@ -258,6 +258,21 @@ hallucinate(n)✨"""
     assert run(source) == "1267650600228229401496703205376\n"
 
 
+def test_identifiers_can_contain_digits():
+    source = """slop score2 = 40✨
+score2 = score2 + 2✨
+hallucinate(score2)✨"""
+    assert run(source) == "42\n"
+
+
+def test_function_and_parameter_names_can_contain_digits():
+    source = """clanker add2(a1, b2) {
+    ship a1 + b2✨
+}
+hallucinate(add2(20, 22))✨"""
+    assert run(source) == "42\n"
+
+
 def test_empty_program_produces_nothing():
     result = run_source("— nothing but a comment\n")
     assert (result.stdout, result.stderr, result.exit_code) == ("", "", 0)

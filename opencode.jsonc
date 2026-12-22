@@ -11,6 +11,20 @@
     },
     "buffer": 20000
   },
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "oauth": false
+      },
+      "celesketch": {
+        "type": "remote",
+        "url": "https://www.celesketch.com/mcp",
+        "disabled": true
+      }
+    }
+  },
   "permissions": [
     { "action": "run_slop", "resource": "*", "effect": "allow" },
     { "action": "shell", "resource": "*", "effect": "ask" },
